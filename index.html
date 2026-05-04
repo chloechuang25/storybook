@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Web Storybook</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入高質感字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="storybook-container">
+        <!-- 第 1 層 (底層): 常態循環影片與互動影片 -->
+        <video id="idle-video" class="layer visible" loop playsinline></video>
+        <video id="action-video" class="layer hidden" playsinline></video>
+        
+        <!-- 第 2 層 (中層): 翻頁時覆蓋的 Scrapbook 轉場影片 -->
+        <video id="transition-video" class="layer hidden z-top" playsinline></video>
+
+        <!-- UI 控制層 -->
+        <div id="ui-layer">
+            <h1 id="page-text">Welcome to the Magic Storybook</h1>
+            
+            <!-- 透明的點擊感應區 (Hitbox) -->
+            <div id="character-hitbox" title="點擊主角互動！">
+                <div class="glow-effect"></div>
+            </div>
+            
+            <div class="navigation">
+                <button id="prev-btn" disabled>&#8592; 上一頁</button>
+                <button id="start-btn" class="pulse">開始閱讀 (解鎖音效)</button>
+                <button id="next-btn">下一頁 &#8594;</button>
+            </div>
+        </div>
+
+        <!-- 隱藏的故事朗讀播放器 -->
+        <audio id="story-audio"></audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
